@@ -618,7 +618,9 @@ $("recomendacao").textContent=
 $("resultados").scrollIntoView({behavior:"smooth"});
 }
 // Apresentar os resultados guardados ao abrir a página
-atualizarPainelEvolucao();
+window.addEventListener("DOMContentLoaded", function () {
+  atualizarPainelEvolucao();
+});
  
 </script>
 </body>
