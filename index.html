@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matemática | 8.º Ano</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef3f1;
+  color: #183449;
+  margin: 0;
+}
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+}
+header {
+  background: #193e5d;
+  color: white;
+  padding: 30px;
+  border-radius: 20px;
+}
+h1 { font-size: 36px; }
+.cartao {
+  background: white;
+  border: 1px solid #d5dfda;
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 15px;
+}
+button {
+  padding: 12px;
+  margin: 5px;
+  border: 0;
+  border-radius: 9px;
+  background: #dcecf5;
+  cursor: pointer;
+  font-size: 15px;
+}
+button:hover { background: #b8d9ec; }
+input {
+  padding: 12px;
+  font-size: 16px;
+  max-width: 90%;
+}
+.correto { color: green; font-weight: bold; }
+.errado { color: #b3261e; font-weight: bold; }
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+  <p>MATEMÁTICA · 8.º ANO</p>
+  <h1>Antes de começar</h1>
+  <p>Aprende, pratica e testa os teus conhecimentos.</p>
+</header>
+
+<section class="cartao">
+  <h2>No fim, vais conseguir:</h2>
+  <p>✅ Compreender os conceitos matemáticos.</p>
+  <p>✅ Resolver exercícios passo a passo.</p>
+  <p>✅ Identificar e corrigir os teus erros.</p>
+  <p>✅ Preparar-te para os testes de avaliação.</p>
+</section>
+
+<section class="cartao">
+  <h2>Escolhe a matéria</h2>
+  <div id="materias"></div>
+</section>
+
+<section class="cartao">
+  <h2 id="titulo">Seleciona uma matéria</h2>
+  <p id="explicacao"></p>
+  <p id="exemplo"></p>
+
+  <div id="exercicio" hidden>
+    <h3>Agora é a tua vez!</h3>
+    <p id="pergunta"></p>
+
+    <input id="resposta" placeholder="Escreve a tua resposta">
+
+    <button onclick="verificar()">Verificar</button>
+    <button onclick="pista()">Preciso de ajuda</button>
+    <button onclick="novoExercicio()">Outro exercício</button>
+
+    <p id="resultado" aria-live="polite"></p>
+  </div>
+</section>
+
+</main>
+
+<script>
+const temas = [
+  "Números racionais",
+  "Expressões algébricas e equações",
+  "Figuras planas",
+  "Figuras no espaço",
+  "Operações com figuras planas",
+  "Análise de dados e representações gráficas",
+  "Probabilidades"
+];
+
+const materias = document.getElementById("materias");
+
+temas.forEach((tema, indice) => {
+  const botao = document.createElement("button");
+  botao.textContent = tema;
+  botao.onclick = () => selecionar(indice);
+  materias.appendChild(botao);
+});
+
+let respostaCorreta = 0;
+let numeroExercicio = 0;
+let temaAtual = 0;
+
+function selecionar(indice) {
+  temaAtual = indice;
+
+  document.getElementById("titulo").textContent = temas[indice];
+
+  const explicacoes = [
+    "Os números racionais podem ser representados por frações de números inteiros, com denominador diferente de zero.",
+    "As equações permitem descobrir valores desconhecidos através de igualdades matemáticas.",
+    "O Teorema de Pitágoras relaciona os comprimentos dos lados de um triângulo retângulo.",
+    "Os sólidos geométricos têm propriedades que permitem calcular áreas e volumes.",
+    "As transformações geométricas permitem deslocar ou refletir figuras no plano.",
+    "A estatística permite organizar, interpretar e 
