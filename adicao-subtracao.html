@@ -351,6 +351,43 @@ function atualizarPainelEvolucao() {
 
   document.getElementById("taxaSucesso").textContent =
     taxa.toFixed(1).replace(".", ",") + "%";
+// Apresentar resultados por nível
+const painelNiveis = document.getElementById("resultadosPorNivel");
+
+painelNiveis.innerHTML = "";
+
+const nomes = {
+  facil: "🟢 Fácil",
+  medio: "🟡 Intermédio",
+  dificil: "🔴 Difícil"
+};
+
+["facil", "medio", "dificil"].forEach(chave => {
+
+  const avaliacoes = evolucao.resultadosPorNivel[chave];
+
+  const linha = document.createElement("p");
+
+  if (avaliacoes.length === 0) {
+    linha.textContent =
+      nomes[chave] + ": ainda sem avaliações.";
+  } else {
+
+    const melhor = Math.max(
+      ...avaliacoes.map(a => a.valores)
+    );
+
+    const ultima = avaliacoes[avaliacoes.length - 1];
+
+    linha.textContent =
+      nomes[chave] +
+      " | Avaliações: " + avaliacoes.length +
+      " | Melhor: " + melhor + " valores" +
+      " | Última: " + ultima.valores + " valores";
+  }
+
+  painelNiveis.appendChild(linha);
+});
 }
  let respondeu=false;
 
