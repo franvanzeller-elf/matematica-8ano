@@ -336,6 +336,22 @@ function guardarEvolucao() {
     console.warn("Não foi possível guardar a evolução.");
   }
 }
+ // Atualizar os indicadores da evolução
+function atualizarPainelEvolucao() {
+
+  const total = evolucao.totalExercicios;
+  const corretos = evolucao.totalCorretos;
+
+  const taxa = total > 0
+    ? (corretos / total) * 100
+    : 0;
+
+  document.getElementById("totalExercicios").textContent =
+    total;
+
+  document.getElementById("taxaSucesso").textContent =
+    taxa.toFixed(1).replace(".", ",") + "%";
+}
  let respondeu=false;
 
 function valor(texto){
@@ -419,6 +435,7 @@ if (certo) {
 
 // Guardar os resultados no navegador
 guardarEvolucao();
+atualizarPainelEvolucao();
 if(certo){
 acertos++;
 $("mensagem").textContent="✅ Muito bem! Resposta correta.";
