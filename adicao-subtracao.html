@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adição e Subtração | Matemática 8.º Ano</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f1;color:#183449;font:16px Arial,sans-serif}
+main{max-width:850px;margin:auto;padding:18px}
+header{background:#193e5d;color:white;padding:28px;border-radius:20px}
+h1{font-size:clamp(26px,5vw,38px)}
+.cartao{background:white;border:1px solid #d5dfda;border-radius:16px;padding:22px;margin-top:15px}
+button,input{font:inherit;padding:12px;border-radius:9px}
+button{border:0;background:#dcecf5;color:#183449;cursor:pointer;margin:4px}
+button:hover{background:#bdddec}
+button:focus-visible,input:focus-visible{outline:3px solid orange}
+.ativo{background:#193e5d;color:white}
+input{border:1px solid #9baeb8;max-width:100%;width:230px}
+.correto{color:#17683d;font-weight:bold}
+.errado{color:#a92323;font-weight:bold}
+.aviso{background:#fff3d6;padding:12px;border-radius:10px}
+.exemplo{background:#eef5ff;padding:15px;border-radius:10px;line-height:1.7}
+#pergunta{font-size:21px;font-weight:bold;line-height:1.6}
+#solucao{line-height:1.8}
+.barra{height:12px;background:#e0e7e7;border-radius:10px;overflow:hidden}
+#progresso{height:100%;background:#268d68;width:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p>MATEMÁTICA · 8.º ANO</p>
+<h1>Adição e Subtração de Números Racionais</h1>
+<p>Aprende, pratica e compreende os teus erros.</p>
+</header>
+
+<section class="cartao">
+<h2>Antes de começar</h2>
+<p>No final deste módulo, vais conseguir:</p>
+<ul>
+<li>Somar e subtrair frações.</li>
+<li>Trabalhar com denominadores diferentes.</li>
+<li>Efetuar operações com números negativos.</li>
+<li>Resolver expressões e problemas.</li>
+</ul>
+</section>
+
+<section class="cartao">
+<h2>1. Aprende</h2>
+<p><strong>Regra 1:</strong> Quando os denominadores são iguais, somam-se ou subtraem-se os numeradores.</p>
+<div class="exemplo">
+1/5 + 2/5 = 3/5<br>
+4/7 − 2/7 = 2/7
+</div>
+<p><strong>Regra 2:</strong> Quando os denominadores são diferentes, é necessário encontrar um denominador comum.</p>
+<div class="exemplo">
+1/2 + 1/3<br>
+= 3/6 + 2/6<br>
+= 5/6
+</div>
+<p><strong>Regra 3:</strong> Subtrair um número equivale a adicionar o seu simétrico.</p>
+<div class="exemplo">
+1/3 − (−1/2)<br>
+= 1/3 + 1/2<br>
+= 2/6 + 3/6<br>
+= 5/6
+</div>
+</section>
+
+<section class="cartao">
+<h2>2. Escolhe a dificuldade</h2>
+<button id="facil" onclick="iniciar(0)">🟢 Fácil</button>
+<button id="medio" onclick="iniciar(1)">🟡 Intermédio</button>
+<button id="dificil" onclick="iniciar(2)">🔴 Difícil</button>
+<p id="descricao">Seleciona um nível para começar.</p>
+</section>
+
+<section class="cartao" id="zona" hidden>
+<h2 id="tituloNivel"></h2>
+<p id="contador"></p>
+<div class="barra"><div id="progresso"></div></div>
+
+<p id="pergunta"></p>
+<label for="resposta">A tua resposta:</label><br><br>
+<input id="resposta" placeholder="Ex.: -3/4 ou -0,75">
+
+<p>
+<button onclick="verificar()">Verificar resposta</button>
+<button onclick="mostrarPista()">💡 Pedir uma pista</button>
+</p>
+
+<div id="mensagem" aria-live="polite"></div>
+<div id="ajuda" class="exemplo" hidden></div>
+<div id="solucao" class="exemplo" hidden></div>
+
+<button id="seguinte" onclick="avancar()" hidden>
+Exercício seguinte →
+</button>
+</section>
+
+<section class="cartao" id="resultados" hidden>
+<h2>3. Resultado da avaliação</h2>
+<p id="classificacao"></p>
+<p id="recomendacao"></p>
+<button id="repetir" onclick="iniciar(nivel)">Repetir nível</button>
+<button id="subir" onclick="iniciar(nivel+1)" hidden>
+Avançar de nível →
+</button>
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const niveis = [
+{
+nome:"Fácil",
+descricao:"Frações com denominadores iguais.",
+questoes:[
+{
+p:"Calcula 2/7 + 3/7.",
+r:"5/7",
+pista:"Mantém o denominador 7.",
+passos:["2/7 + 3/7","= (2 + 3)/7","= 5/7"],
+erro:"Na adição de frações com denominadores iguais, não se somam os denominadores."
+},
+{
+p:"Calcula 5/8 − 3/8.",
+r:"1/4",
+pista:"Subtrai os numeradores e simplifica.",
+passos:["5/8 − 3/8","= 2/8","= 1/4"],
+erro:"Mantém o denominador 8 e simplifica a fração obtida."
+},
+{
+p:"Calcula 1/6 + 4/6.",
+r:"5/6",
+pista:"O denominador mantém-se.",
+passos:["1/6 + 4/6","= 5/6"],
+erro:"Só os numeradores são adicionados."
+},
+{
+p:"Calcula 7/9 − 2/9.",
+r:"5/9",
+pista:"Calcula 7 − 2.",
+passos:["7/9 − 2/9","= 5/9"],
+erro:"Na subtração, mantém o denominador comum."
+},
+{
+p:"Calcula 3/10 + 4/10 − 2/10.",
+r:"1/2",
+pista:"Efetua as operações nos numeradores.",
+passos:["(3 + 4 − 2)/10","= 5/10","= 1/2"],
+erro:"Respeita os sinais e simplifica o resultado."
+}
+]
+},
+{
+nome:"Intermédio",
+descricao:"Denominadores diferentes e números negativos.",
+questoes:[
+{
+p:"Calcula 1/2 + 1/3.",
+r:"5/6",
+pista:"O mínimo múltiplo comum de 2 e 3 é 6.",
+passos:["1/2 = 3/6","1/3 = 2/6","3/6 + 2/6 = 5/6"],
+erro:"Não somes diretamente os denominadores. Reduz primeiro ao mesmo denominador."
+},
+{
+p:"Calcula 3/4 − 1/6.",
+r:"7/12",
+pista:"Utiliza o denominador comum 12.",
+passos:["3/4 = 9/12","1/6 = 2/12","9/12 − 2/12 = 7/12"],
+erro:"As frações precisam de ter o mesmo denominador antes da subtração."
+},
+{
+p:"Calcula −1/2 + 3/4.",
+r:"1/4",
+pista:"Escreve −1/2 como −2/4.",
+passos:["−1/2 = −2/4","−2/4 + 3/4 = 1/4"],
+erro:"Ao adicionar números com sinais diferentes, considera o sinal de cada parcela."
+},
+{
+p:"Calcula 2/3 − (−1/6).",
+r:"5/6",
+pista:"Subtrair um número negativo equivale a somar o seu simétrico.",
+passos:["2/3 − (−1/6)","= 2/3 + 1/6","= 4/6 + 1/6","= 5/6"],
+erro:"Atenção aos sinais: subtrair um número negativo transforma-se numa adição."
+},
+{
+p:"Calcula −3/5 − 1/10.",
+r:"-7/10",
+pista:"Escreve −3/5 como −6/10.",
+passos:["−3/5 = −6/10","−6/10 − 1/10 = −7/10"],
+erro:"Ao subtrair um número positivo a um número negativo, o resultado fica mais negativo."
+}
+]
+},
+{
+nome:"Difícil",
+descricao:"Expressões numéricas e problemas.",
+questoes:[
+{
+p:"Calcula 1/2 − (3/4 − 1/3).",
+r:"1/12",
+pista:"Resolve primeiro a operação entre parênteses.",
+passos:["3/4 − 1/3 = 9/12 − 4/12 = 5/12","1/2 − 5/12 = 6/12 − 5/12","= 1/12"],
+erro:"Respeita a prioridade dos parênteses antes de efetuar a subtração exterior."
+},
+{
+p:"A temperatura era −2,5 °C. Subiu 3,75 °C. Qual é a temperatura final? Responde apenas com o número.",
+r:"5/4",
+pista:"Soma a temperatura inicial com a variação.",
+passos:["−2,5 + 3,75","= 1,25 °C"],
+erro:"Uma subida de temperatura corresponde a uma adição, mesmo que a temperatura inicial seja negativa."
+},
+{
+p:"Calcula −2/3 + 5/6 − 1/4.",
+r:"-1/12",
+pista:"Utiliza o denominador comum 12.",
+passos:["−2/3 = −8/12","5/6 = 10/12","1/4 = 3/12","−8/12 + 10/12 − 3/12 = −1/12"],
+erro:"Reduz todas as frações ao mesmo denominador e respeita os sinais."
+},
+{
+p:"Um depósito tinha 3/4 da sua capacidade. Foram utilizados 2/5 da capacidade total. Que fração da capacidade ficou?",
+r:"7/20",
+pista:"Calcula 3/4 − 2/5.",
+passos:["3/4 = 15/20","2/5 = 8/20","15/20 − 8/20 = 7/20"],
+erro:"O problema refere-se a frações da capacidade total, por isso deves subtrair 2/5 a 3/4."
+},
+{
+p:"Calcula 2 − [1/3 + (−5/6)].",
+r:"5/2",
+pista:"Resolve primeiro o que está dentro dos parênteses retos.",
+passos:["1/3 + (−5/6) = 2/6 − 5/6 = −1/2","2 − (−1/2) = 2 + 1/2","= 5/2"],
+erro:"Subtrair um resultado negativo equivale a adicionar o seu simétrico."
+}
+]
+}
+];
+
+let nivel=0,indice=0,acertos=0;
+let respondeu=false;
+
+function valor(texto){
+texto=texto.trim().replace(",",".");
+const padrao=/^[+-]?\d+(\.\d+)?$/;
+const fracao=/^[+-]?\d+(\.\d+)?\s*\/\s*[+-]?\d+(\.\d+)?$/;
+
+if(fracao.test(texto)){
+const partes=texto.split("/").map(Number);
+return partes[1]===0?NaN:partes[0]/partes[1];
+}
+return padrao.test(texto)?Number(texto):NaN;
+}
+
+function iniciar(n){
+if(n<0||n>=niveis.length)return;
+nivel=n;
+indice=0;
+acertos=0;
+respondeu=false;
+$("zona").hidden=false;
+$("resultados").hidden=true;
+$("descricao").textContent=niveis[n].descricao;
+["facil","medio","dificil"].forEach((id,i)=>{
+$(id).className=i===n?"ativo":"";
+});
+mostrarQuestao();
+$("zona").scrollIntoView({behavior:"smooth"});
+}
+
+function mostrarQuestao(){
+const q=niveis[nivel].questoes[indice];
+respondeu=false;
+$("tituloNivel").textContent="Nível "+niveis[nivel].nome;
+$("contador").textContent="Exercício "+(indice+1)+" de 5";
+$("progresso").style.width=(indice/5*100)+"%";
+$("pergunta").textContent=q.p;
+$("resposta").value="";
+$("resposta").disabled=false;
+$("mensagem").textContent="";
+$("ajuda").hidden=true;
+$("solucao").hidden=true;
+$("seguinte").hidden=true;
+}
+
+function mostrarPista(){
+if(respondeu)return;
+$("ajuda").hidden=false;
+$("ajuda").textContent=niveis[nivel].questoes[indice].pista;
+}
+
+function verificar(){
+if(respondeu)return;
+const q=niveis[nivel].questoes[indice];
+const v=valor($("resposta").value);
+
+if(!Number.isFinite(v)){
+$("mensagem").textContent="Introduz um número ou uma fração válida.";
+$("mensagem").className="errado";
+return;
+}
+
+const certo=Math.abs(v-valor(q.r))<0.0000001;
+respondeu=true;
+$("resposta").disabled=true;
+
+if(certo){
+acertos++;
+$("mensagem").textContent="✅ Muito bem! Resposta correta.";
+$("mensagem").className="correto";
+}else{
+$("mensagem").textContent="❌ Ainda não está correto. Vamos compreender o erro.";
+$("mensagem").className="errado";
+}
+
+$("solucao").hidden=false;
+$("solucao").replaceChildren();
+
+const titulo=document.createElement("strong");
+titulo.textContent=certo?"Confirmação da resolução:":"O que deves rever:";
+$("solucao").appendChild(titulo);
+
+if(!certo){
+const erro=document.createElement("p");
+erro.textContent=q.erro;
+$("solucao").appendChild(erro);
+}
+
+q.passos.forEach(passo=>{
+const linha=document.createElement("div");
+linha.textContent=passo;
+$("solucao").appendChild(linha);
+});
+
+const resposta=document.createElement("p");
+resposta.textContent="Resposta correta: "+q.r;
+$("solucao").appendChild(resposta);
+
+$("seguinte").hidden=false;
+$("seguinte").textContent=indice===4?
+"Ver resultado":"Exercício seguinte →";
+}
+
+function avancar(){
+if(!respondeu)return;
+if(indice<4){
+indice++;
+mostrarQuestao();
+}else{
+terminar();
+}
+}
+
+function terminar(){
+$("zona").hidden=true;
+$("resultados").hidden=false;
+const percentagem=acertos/5*100;
+const valores=acertos/5*20;
+$("classificacao").textContent=
+`Acertaste ${acertos} em 5 exercícios. Classificação: ${percentagem}% | ${valores} valores.`;
+
+$("subir").hidden=true;
+
+if(percentagem>=80){
+$("recomendacao").textContent=
+"Excelente! Demonstraste domínio deste nível.";
+$("subir").hidden=nivel===2;
+}else if(percentagem>=50){
+$("recomendacao").textContent=
+"Estás a progredir. Revê os erros e repete este nível.";
+}else{
+$("recomendacao").textContent=
+"Recomendamos que revejas as explicações e voltes a praticar este nível.";
+}
+
+$("resultados").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
