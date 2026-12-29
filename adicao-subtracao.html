@@ -292,7 +292,51 @@ erro:"Subtrair um resultado negativo equivale a adicionar o seu simétrico."
 ];
 
 let nivel=0,indice=0,acertos=0;
-let respondeu=false;
+// Registo da evolução da aprendizagem
+const CHAVE_EVOLUCAO = "matematica8_evolucao_adicao_subtracao";
+
+let evolucao = {
+  totalExercicios: 0,
+  totalCorretos: 0,
+  resultadosPorNivel: {
+    facil: [],
+    medio: [],
+    dificil: []
+  },
+  historico: [],
+  erros: []
+};
+
+// Recuperar resultados guardados anteriormente
+try {
+  const dadosGuardados = localStorage.getItem(CHAVE_EVOLUCAO);
+
+  if (dadosGuardados) {
+    const dados = JSON.parse(dadosGuardados);
+
+    if (dados && typeof dados === "object") {
+      evolucao = {
+        ...evolucao,
+        ...dados
+      };
+    }
+  }
+} catch (erro) {
+  console.warn("Não foi possível recuperar os resultados anteriores.");
+}
+
+// Guardar a evolução no navegador
+function guardarEvolucao() {
+  try {
+    localStorage.setItem(
+      CHAVE_EVOLUCAO,
+      JSON.stringify(evolucao)
+    );
+  } catch (erro) {
+    console.warn("Não foi possível guardar a evolução.");
+  }
+}
+ let respondeu=false;
 
 function valor(texto){
 texto=texto.trim().replace(",",".");
