@@ -401,7 +401,24 @@ return;
 const certo=Math.abs(v-valor(q.r))<0.0000001;
 respondeu=true;
 $("resposta").disabled=true;
+// Registar a resposta do exercício
+evolucao.totalExercicios++;
 
+if (certo) {
+  evolucao.totalCorretos++;
+} else {
+  evolucao.erros.push({
+    data: new Date().toISOString(),
+    nivel: niveis[nivel].nome,
+    pergunta: q.p,
+    respostaAluno: $("resposta").value,
+    respostaCorreta: q.r,
+    explicacao: q.erro
+  });
+}
+
+// Guardar os resultados no navegador
+guardarEvolucao();
 if(certo){
 acertos++;
 $("mensagem").textContent="✅ Muito bem! Resposta correta.";
