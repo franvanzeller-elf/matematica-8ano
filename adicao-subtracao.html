@@ -488,6 +488,27 @@ $("zona").hidden=true;
 $("resultados").hidden=false;
 const percentagem=acertos/5*100;
 const valores=acertos/5*20;
+// Registar a avaliação concluída
+const nomesNiveis = ["facil", "medio", "dificil"];
+const nomeNivel = nomesNiveis[nivel];
+
+const avaliacao = {
+  data: new Date().toISOString(),
+  nivel: niveis[nivel].nome,
+  acertos: acertos,
+  total: 5,
+  percentagem: percentagem,
+  valores: valores
+};
+
+// Guardar no histórico geral
+evolucao.historico.push(avaliacao);
+
+// Guardar no histórico do nível
+evolucao.resultadosPorNivel[nomeNivel].push(avaliacao);
+
+// Guardar os dados no navegador
+guardarEvolucao(); 
 $("classificacao").textContent=
 `Acertaste ${acertos} em 5 exercícios. Classificação: ${percentagem}% | ${valores} valores.`;
 
