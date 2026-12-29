@@ -122,11 +122,147 @@ function selecionar(indice) {
   temaAtual = indice;
 
   document.getElementById("titulo").textContent = temas[indice];
-
   const explicacoes = [
     "Os números racionais podem ser representados por frações de números inteiros, com denominador diferente de zero.",
     "As equações permitem descobrir valores desconhecidos através de igualdades matemáticas.",
     "O Teorema de Pitágoras relaciona os comprimentos dos lados de um triângulo retângulo.",
     "Os sólidos geométricos têm propriedades que permitem calcular áreas e volumes.",
     "As transformações geométricas permitem deslocar ou refletir figuras no plano.",
-    "A estatística permite organizar, interpretar e 
+    "A estatística permite organizar, interpretar e analisar conjuntos de dados.",
+    "A probabilidade permite estudar a possibilidade de ocorrência de acontecimentos."
+  ];
+
+  document.getElementById("explicacao").textContent =
+    explicacoes[indice];
+
+  document.getElementById("exemplo").textContent = "";
+
+  document.getElementById("exercicio").hidden = false;
+
+  novoExercicio();
+}
+
+function novoExercicio() {
+  numeroExercicio++;
+
+  let pergunta = "";
+  let exemplo = "";
+
+  switch (temaAtual) {
+    case 0: {
+      const a = numeroExercicio % 5 + 1;
+      const b = numeroExercicio % 4 + 2;
+
+      pergunta = `Calcula ${a}/6 + ${b}/6. Escreve a resposta em fração ou número decimal.`;
+      respostaCorreta = (a + b) / 6;
+      exemplo = "Exemplo: 1/4 + 2/4 = 3/4.";
+      break;
+    }
+
+    case 1: {
+      const a = numeroExercicio % 5 + 2;
+
+      pergunta = `Resolve a equação x + ${a} = 10. Quanto vale x?`;
+      respostaCorreta = 10 - a;
+      exemplo = "Exemplo: x + 3 = 7, logo x = 4.";
+      break;
+    }
+
+    case 2: {
+      pergunta = "Num triângulo retângulo, os catetos medem 3 cm e 4 cm. Quanto mede a hipotenusa, em centímetros?";
+      respostaCorreta = 5;
+      exemplo = "Teorema de Pitágoras: a² + b² = c².";
+      break;
+    }
+
+    case 3: {
+      pergunta = "Um cubo tem arestas de 3 cm. Qual é o seu volume, em centímetros cúbicos?";
+      respostaCorreta = 27;
+      exemplo = "Volume do cubo = aresta × aresta × aresta.";
+      break;
+    }
+
+    case 4: {
+      pergunta = "Uma translação desloca um ponto 3 unidades para a direita. Se a abcissa inicial é 2, qual é a nova abcissa?";
+      respostaCorreta = 5;
+      exemplo = "Numa translação horizontal, adiciona-se o deslocamento à abcissa.";
+      break;
+    }
+
+    case 5: {
+      pergunta = "Qual é a média dos números 4, 6 e 8?";
+      respostaCorreta = 6;
+      exemplo = "Média = soma dos valores ÷ número de valores.";
+      break;
+    }
+
+    case 6: {
+      pergunta = "Num saco existem 3 bolas vermelhas e 2 azuis. Qual é a probabilidade de retirar uma bola vermelha? Responde em fração ou decimal.";
+      respostaCorreta = 3 / 5;
+      exemplo = "Probabilidade = casos favoráveis ÷ casos possíveis, quando os resultados são equiprováveis.";
+      break;
+    }
+  }
+
+  document.getElementById("pergunta").textContent = pergunta;
+  document.getElementById("exemplo").textContent = exemplo;
+  document.getElementById("resposta").value = "";
+  document.getElementById("resultado").textContent = "";
+}
+
+function converterResposta(texto) {
+  texto = texto.trim().replace(",", ".");
+
+  if (/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(texto)) {
+    const partes = texto.split("/").map(Number);
+    if (partes[1] === 0) return NaN;
+    return partes[0] / partes[1];
+  }
+
+  if (!/^-?\d+(\.\d+)?$/.test(texto)) return NaN;
+
+  return Number(texto);
+}
+
+function verificar() {
+  const valor = converterResposta(
+    document.getElementById("resposta").value
+  );
+
+  const resultado = document.getElementById("resultado");
+
+  if (!Number.isFinite(valor)) {
+    resultado.textContent = "Introduz um número ou uma fração válida.";
+    resultado.className = "errado";
+    return;
+  }
+
+  if (Math.abs(valor - respostaCorreta) < 0.000001) {
+    resultado.textContent = "Muito bem! Resposta correta!";
+    resultado.className = "correto";
+  } else {
+    resultado.textContent = "Ainda não está correto. Tenta novamente ou pede ajuda.";
+    resultado.className = "errado";
+  }
+}
+
+function pista() {
+  const pistas = [
+    "Quando as frações têm o mesmo denominador, soma os numeradores.",
+    "Isola o x, subtraindo o mesmo número aos dois membros.",
+    "Calcula 3² + 4² e depois determina a raiz quadrada.",
+    "Multiplica o comprimento da aresta por si próprio três vezes.",
+    "Adiciona 3 à abcissa inicial.",
+    "Soma os três valores e divide por 3.",
+    "Divide o número de bolas vermelhas pelo total de bolas."
+  ];
+
+  document.getElementById("resultado").textContent =
+    pistas[temaAtual];
+
+  document.getElementById("resultado").className = "";
+}
+</script>
+
+</body>
+</html>
