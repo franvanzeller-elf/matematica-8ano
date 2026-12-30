@@ -438,7 +438,65 @@ if (historico.length === 0) {
 
   });
 }
+// Apresentar os conteúdos que precisam de revisão
+const painelRevisao =
+  document.getElementById("conteudosRever");
 
+painelRevisao.innerHTML = "";
+
+const errosRegistados = Array.isArray(evolucao.erros)
+  ? [...evolucao.erros]
+  : [];
+
+// Apresentar os erros mais recentes primeiro
+errosRegistados.reverse();
+
+if (errosRegistados.length === 0) {
+
+  painelRevisao.textContent =
+    "Muito bem! Ainda não existem erros registados.";
+
+} else {
+
+  errosRegistados.forEach((erro, indice) => {
+
+    const cartao = document.createElement("div");
+
+    cartao.style.background = "#fff3e6";
+    cartao.style.padding = "15px";
+    cartao.style.marginBottom = "12px";
+    cartao.style.borderRadius = "10px";
+
+    const titulo = document.createElement("h4");
+    titulo.textContent =
+      "Exercício a rever " + (indice + 1) +
+      " | Nível " + erro.nivel;
+
+    const pergunta = document.createElement("p");
+    pergunta.textContent = "Exercício: " + erro.pergunta;
+
+    const respostaAluno = document.createElement("p");
+    respostaAluno.textContent =
+      "A tua resposta: " + erro.respostaAluno;
+
+    const respostaCorreta = document.createElement("p");
+    respostaCorreta.textContent =
+      "Resposta correta: " + erro.respostaCorreta;
+
+    const explicacao = document.createElement("p");
+    explicacao.textContent =
+      "O que deves rever: " + erro.explicacao;
+
+    cartao.appendChild(titulo);
+    cartao.appendChild(pergunta);
+    cartao.appendChild(respostaAluno);
+    cartao.appendChild(respostaCorreta);
+    cartao.appendChild(explicacao);
+
+    painelRevisao.appendChild(cartao);
+
+  });
+}
 }
  let respondeu=false;
 
