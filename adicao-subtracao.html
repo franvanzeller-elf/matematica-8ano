@@ -601,7 +601,32 @@ botaoTreinar.addEventListener("click", function () {
           ? "🏆 Excelente! Conteúdo consolidado: 3 em 3 respostas corretas."
           : "Acertaste " + acertosTreino +
             " em 3 exercícios. Revê a regra e volta a praticar.";
+// Guardar o conteúdo consolidado
+if (acertosTreino === 3) {
 
+  // Identificar o conteúdo através do exercício original
+  const identificador = erro.pergunta;
+
+  // Garantir que a lista existe
+  if (!Array.isArray(evolucao.conteudosConsolidados)) {
+    evolucao.conteudosConsolidados = [];
+  }
+
+  // Evitar registos duplicados
+  const jaConsolidado = evolucao.conteudosConsolidados.some(
+    item => item.identificador === identificador
+  );
+
+  if (!jaConsolidado) {
+    evolucao.conteudosConsolidados.push({
+      identificador: identificador,
+      nivel: erro.nivel,
+      data: new Date().toISOString()
+    });
+
+    guardarEvolucao();
+  }
+}
         conclusao.style.fontWeight = "bold";
         zonaTreino.appendChild(conclusao);
       }
