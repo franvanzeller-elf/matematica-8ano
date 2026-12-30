@@ -321,6 +321,10 @@ try {
         ...dados
       };
     }
+   // Garantir compatibilidade com resultados antigos
+if (!Array.isArray(evolucao.conteudosConsolidados)) {
+  evolucao.conteudosConsolidados = [];
+}
   }
 } catch (erro) {
   console.warn("Não foi possível recuperar os resultados anteriores.");
