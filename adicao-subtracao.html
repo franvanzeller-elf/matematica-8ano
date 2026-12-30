@@ -492,7 +492,22 @@ if (errosRegistados.length === 0) {
     cartao.appendChild(respostaAluno);
     cartao.appendChild(respostaCorreta);
     cartao.appendChild(explicacao);
+// Criar o botão para treinar o erro
+const botaoTreinar = document.createElement("button");
 
+botaoTreinar.type = "button";
+botaoTreinar.textContent = "🎯 Treinar este erro";
+
+botaoTreinar.style.background = "#193e5d";
+botaoTreinar.style.color = "white";
+botaoTreinar.style.marginTop = "10px";
+
+// A funcionalidade será ligada no próximo passo
+botaoTreinar.addEventListener("click", function () {
+  alert("Os exercícios de recuperação serão disponibilizados em breve.");
+});
+
+cartao.appendChild(botaoTreinar);
     painelRevisao.appendChild(cartao);
 
   });
