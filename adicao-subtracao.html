@@ -504,7 +504,117 @@ botaoTreinar.style.marginTop = "10px";
 
 // A funcionalidade será ligada no próximo passo
 botaoTreinar.addEventListener("click", function () {
-  alert("Os exercícios de recuperação serão disponibilizados em breve.");
+
+  // Criar a zona de treino apenas quando necessário
+  let zonaTreino = cartao.querySelector(".zonaTreino");
+
+  if (zonaTreino) {
+    zonaTreino.hidden = false;
+    return;
+  }
+
+  zonaTreino = document.createElement("div");
+  zonaTreino.className = "zonaTreino";
+
+  zonaTreino.style.background = "#eef5ff";
+  zonaTreino.style.padding = "15px";
+  zonaTreino.style.marginTop = "15px";
+  zonaTreino.style.borderRadius = "10px";
+
+  const titulo = document.createElement("h4");
+  titulo.textContent = "🎯 Treino de recuperação";
+
+  const explicacao = document.createElement("p");
+  explicacao.textContent =
+    "Quando subtraímos frações com o mesmo denominador, " +
+    "mantemos o denominador e subtraímos os numeradores.";
+
+  zonaTreino.appendChild(titulo);
+  zonaTreino.appendChild(explicacao);
+
+  const exercicios = [
+    { pergunta: "5/8 − 2/8", resposta: "3/8" },
+    { pergunta: "7/10 − 3/10", resposta: "2/5" },
+    { pergunta: "11/12 − 5/12", resposta: "1/2" }
+  ];
+
+  let acertosTreino = 0;
+
+  exercicios.forEach((exercicio, indice) => {
+
+    const bloco = document.createElement("div");
+    bloco.style.marginBottom = "15px";
+
+    const pergunta = document.createElement("p");
+    pergunta.textContent =
+      "Exercício " + (indice + 1) + ": " +
+      exercicio.pergunta;
+
+    const resposta = document.createElement("input");
+    resposta.type = "text";
+    resposta.placeholder = "Escreve a tua resposta";
+
+    const verificarTreino = document.createElement("button");
+    verificarTreino.type = "button";
+    verificarTreino.textContent = "Verificar";
+
+    const resultado = document.createElement("p");
+    resultado.setAttribute("aria-live", "polite");
+
+    let respondido = false;
+
+    verificarTreino.addEventListener("click", function () {
+
+      if (respondido) return;
+
+      const valorAluno = valor(resposta.value);
+      const valorCorreto = valor(exercicio.resposta);
+
+      if (!Number.isFinite(valorAluno)) {
+        resultado.textContent =
+          "Introduz um número ou uma fração válida.";
+        return;
+      }
+
+      respondido = true;
+      resposta.disabled = true;
+      verificarTreino.disabled = true;
+
+      if (Math.abs(valorAluno - valorCorreto) < 0.0000001) {
+        acertosTreino++;
+        resultado.textContent = "✅ Resposta correta!";
+        resultado.className = "correto";
+      } else {
+        resultado.textContent =
+          "❌ Ainda não está correto. " +
+          "Mantém o denominador e subtrai os numeradores. " +
+          "Resposta correta: " + exercicio.resposta;
+        resultado.className = "errado";
+      }
+
+      if (zonaTreino.querySelectorAll("button:disabled").length === 3) {
+
+        const conclusao = document.createElement("p");
+
+        conclusao.textContent = acertosTreino === 3
+          ? "🏆 Excelente! Conteúdo consolidado: 3 em 3 respostas corretas."
+          : "Acertaste " + acertosTreino +
+            " em 3 exercícios. Revê a regra e volta a praticar.";
+
+        conclusao.style.fontWeight = "bold";
+        zonaTreino.appendChild(conclusao);
+      }
+    });
+
+    bloco.appendChild(pergunta);
+    bloco.appendChild(resposta);
+    bloco.appendChild(verificarTreino);
+    bloco.appendChild(resultado);
+
+    zonaTreino.appendChild(bloco);
+  });
+
+  cartao.appendChild(zonaTreino);
 });
 
 cartao.appendChild(botaoTreinar);
