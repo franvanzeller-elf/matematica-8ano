@@ -476,7 +476,31 @@ if (errosRegistados.length === 0) {
     titulo.textContent =
       "Exercício a rever " + (indice + 1) +
       " | Nível " + erro.nivel;
+// Verificar se o conteúdo já foi consolidado
+const consolidado = Array.isArray(evolucao.conteudosConsolidados)
+  && evolucao.conteudosConsolidados.some(
+    item => item.identificador === erro.pergunta
+  );
 
+// Criar indicação visual do estado
+const estadoConsolidacao = document.createElement("p");
+
+if (consolidado) {
+  estadoConsolidacao.textContent =
+    "✅ Conteúdo consolidado";
+
+  estadoConsolidacao.style.color = "#17683d";
+  estadoConsolidacao.style.fontWeight = "bold";
+
+  cartao.style.background = "#e8f6ed";
+
+} else {
+  estadoConsolidacao.textContent =
+    "🎯 Conteúdo a rever";
+
+  estadoConsolidacao.style.color = "#a65b00";
+  estadoConsolidacao.style.fontWeight = "bold";
+}
     const pergunta = document.createElement("p");
     pergunta.textContent = "Exercício: " + erro.pergunta;
 
@@ -493,6 +517,7 @@ if (errosRegistados.length === 0) {
       "O que deves rever: " + erro.explicacao;
 
     cartao.appendChild(titulo);
+   cartao.appendChild(estadoConsolidacao);
     cartao.appendChild(pergunta);
     cartao.appendChild(respostaAluno);
     cartao.appendChild(respostaCorreta);
